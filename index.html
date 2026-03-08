@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews | Cutting-Edge Insights</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8a2be2; /* Purple */
+            --secondary: #00008b; /* Dark Blue */
+            --bg: #030305;
+            --card-bg: #0d0d15;
+            --text: #ffffff;
+            --text-muted: #a0a0ab;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(3, 3, 5, 0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); transform: translateY(-2px); }
+
+        /* --- HEADER / HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--secondary) -50%, var(--bg) 70%);
+            padding: 0 10%;
+        }
+
+        .dev-image-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            padding: 5px;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .dev-image-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        section { padding: 100px 8%; min-height: 60vh; }
+        .section-title { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--glass);
+            transition: var(--transition);
+            opacity: 0; transform: translateY(40px);
+        }
+
+        .card:hover { transform: scale(1.03); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 1.5rem; }
+        .card-content h3 { margin-bottom: 1rem; font-size: 1.25rem; }
+        .card-content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        /* About Section Details */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text h2 { color: var(--primary); margin-bottom: 1rem; }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+        input:focus { border-color: var(--primary); }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { filter: brightness(1.2); }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @media (max-width: 768px) {
+            .about-content { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for mobile demo */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Tech<span>News</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#news">News Feed</a></li>
+            <li><a href="#about">About System</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="dev-image-container">
+            <img src="Edm.jpg" alt="Developer Image">
+        </div>
+        <h1>Leading the <span class="gradient-text">Digital Revolution</span></h1>
+        <p>Expert-curated insights into AI, Blockchain, and the Hardware of Tomorrow.</p>
+    </header>
+
+    <section id="news">
+        <h2 class="section-title">Latest Updates</h2>
+        <div class="news-grid">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800" alt="AI">
+                <div class="card-content">
+                    <h3>The AI Singularity</h3>
+                    <p>Exploring the boundary where machine intelligence meets human creativity.</p>
+                    <button class="submit-btn" style="padding: 0.5rem;">Read Full Report</button>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=800" alt="Web3">
+                <div class="card-content">
+                    <h3>Web3 & Security</h3>
+                    <p>Why decentralization is the ultimate shield for personal data in 2026.</p>
+                    <button class="submit-btn" style="padding: 0.5rem;">View Analysis</button>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800" alt="Hardware">
+                <div class="card-content">
+                    <h3>Photonics Computing</h3>
+                    <p>Light-based processors are shattering the limits of Moore's Law.</p>
+                    <button class="submit-btn" style="padding: 0.5rem;">Tech Specs</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="about" style="background: var(--glass);">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About TechNews</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">
+                    TechNews is a Complexity-10 automated platform designed to bridge the gap between technical complexity and mainstream understanding. 
+                    Our system utilizes neural-ranking algorithms to fetch and verify the most relevant stories from the global tech sector.
+                </p>
+            </div>
+            <div class="card" style="opacity: 1; transform: none; padding: 2rem;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">Core Statistics</h4>
+                <p>⚡ 99.9% Uptime Analytics</p>
+                <p>🌐 Global Data Nodes</p>
+                <p>🔒 End-to-End Encryption</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <form id="contact-form">
+                <input type="hidden" name="access_key" value="d5e01d59-50a7-4d51-b3dc-5431152e1b75">
+                
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submit-button">Send Encrypted Message</button>
+                <p id="form-status" style="margin-top: 15px; text-align: center; font-size: 0.9rem;"></p>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for the "Complexity 10" reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Sticky Navbar Padding Change
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.padding = window.scrollY > 50 ? "0.7rem 6%" : "1rem 6%";
+        });
+
+        // Web3Forms Logic
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            formStatus.textContent = "Sending...";
+            formStatus.style.color = "var(--text-muted)";
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status == 200) {
+                    formStatus.textContent = "Message delivered successfully!";
+                    formStatus.style.color = "#00ff88";
+                    contactForm.reset();
+                } else {
+                    console.log(response);
+                    formStatus.textContent = json.message;
+                    formStatus.style.color = "#ff4444";
+                }
+            })
+            .catch(error => {
+                console.log(error);
+                formStatus.textContent = "Something went wrong!";
+                formStatus.style.color = "#ff4444";
+            });
+        });
+    </script>
+</body>
+</html>
